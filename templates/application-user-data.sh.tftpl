@@ -1,0 +1,12 @@
+#!/bin/bash
+set -euxo pipefail
+
+dnf install python3.14-pip -y
+pip3.14 install ansible
+
+cat >/home/ec2-user/ac <<'EOF'
+ANSIBLE_PIPELINING=True ansible-pull -i localhost, -e ansible_user=${ansible_user} -e ansible_password='${ansible_password}' -U https://github.com/raghudevopsb90/roboshop-ansible-v4-with-opencode.git roboshop.yml -e component_name=${component_name}
+EOF
+chown ec2-user:ec2-user /home/ec2-user/ac
+
+ANSIBLE_PIPELINING=True ansible-pull -i localhost, -e ansible_user=${ansible_user} -e ansible_password='${ansible_password}' -U https://github.com/raghudevopsb90/roboshop-ansible-v4-with-opencode.git roboshop.yml -e component_name=${component_name}
